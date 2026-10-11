@@ -1,0 +1,232 @@
+﻿<Window x:Class="LukkariUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Karelia Lukkari"
+        Width="1400"
+        Height="900"
+        MinWidth="950"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid x:Name="RootGrid">
+
+        <!-- PÄÄRIVIT -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================================== -->
+        <!-- YLÄPALKKI -->
+        <!-- ===================================== -->
+
+        <Border x:Name="TopBar"
+                Grid.Row="0"
+                Padding="18"
+                BorderThickness="0,0,0,1">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Vasen navigointi -->
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <Button Content="◀"
+                            Width="45"
+                            Height="38"
+                            Margin="0,0,6,0"
+                            FontSize="16"
+                            Cursor="Hand"
+                            Click="PreviousWeek_Click"/>
+
+                    <Button Content="▶"
+                            Width="45"
+                            Height="38"
+                            Margin="0,0,12,0"
+                            FontSize="16"
+                            Cursor="Hand"
+                            Click="NextWeek_Click"/>
+
+                    <Button Content="Tänään"
+                            Height="38"
+                            Padding="16,5"
+                            FontSize="14"
+                            Cursor="Hand"
+                            Click="Today_Click"/>
+
+                </StackPanel>
+
+                <!-- Viikon otsikko -->
+                <TextBlock x:Name="WeekTitle"
+                           Grid.Column="1"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="26"
+                           FontWeight="SemiBold"/>
+
+                <!-- Oikea puoli -->
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <Button Content="↻ Päivitä"
+                            Height="38"
+                            Padding="16,5"
+                            Margin="0,0,20,0"
+                            FontSize="14"
+                            Cursor="Hand"
+                            Click="Refresh_Click"/>
+
+                    <CheckBox x:Name="DarkModeCheckBox"
+                              Content="Dark mode"
+                              FontSize="15"
+                              VerticalAlignment="Center"
+                              Cursor="Hand"
+                              Checked="DarkMode_Changed"
+                              IsChecked="True"
+                              Unchecked="DarkMode_Changed"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- ===================================== -->
+        <!-- PÄIVIEN OTSIKOT -->
+        <!-- ===================================== -->
+
+        <Grid x:Name="DayHeaderGrid"
+              Grid.Row="1"
+              Height="58">
+
+            <Grid.ColumnDefinitions>
+
+                <!-- Kellonaikasarake -->
+                <ColumnDefinition Width="75"/>
+
+                <!-- Maanantai -->
+                <ColumnDefinition Width="*"/>
+
+                <!-- Tiistai -->
+                <ColumnDefinition Width="*"/>
+
+                <!-- Keskiviikko -->
+                <ColumnDefinition Width="*"/>
+
+                <!-- Torstai -->
+                <ColumnDefinition Width="*"/>
+
+                <!-- Perjantai -->
+                <ColumnDefinition Width="*"/>
+
+            </Grid.ColumnDefinitions>
+
+
+            <Border Grid.Column="0"
+                    BorderThickness="0,0,1,1"
+                    BorderBrush="#DDDDDD"/>
+
+
+            <!-- Maanantai -->
+
+            <Border Grid.Column="1"
+                    BorderThickness="0,0,1,1"
+                    BorderBrush="#DDDDDD">
+
+                <TextBlock x:Name="MondayHeader"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
+            </Border>
+
+
+            <!-- Tiistai -->
+
+            <Border Grid.Column="2"
+                    BorderThickness="0,0,1,1"
+                    BorderBrush="#DDDDDD">
+
+                <TextBlock x:Name="TuesdayHeader"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
+            </Border>
+
+
+            <!-- Keskiviikko -->
+
+            <Border Grid.Column="3"
+                    BorderThickness="0,0,1,1"
+                    BorderBrush="#DDDDDD">
+
+                <TextBlock x:Name="WednesdayHeader"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
+            </Border>
+
+
+            <!-- Torstai -->
+
+            <Border Grid.Column="4"
+                    BorderThickness="0,0,1,1"
+                    BorderBrush="#DDDDDD">
+
+                <TextBlock x:Name="ThursdayHeader"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
+            </Border>
+
+
+            <!-- Perjantai -->
+
+            <Border Grid.Column="5"
+                    BorderThickness="0,0,1,1"
+                    BorderBrush="#DDDDDD">
+
+                <TextBlock x:Name="FridayHeader"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
+            </Border>
+
+        </Grid>
+
+
+        <!-- ===================================== -->
+        <!-- VARSINAINEN LUKUJÄRJESTYS -->
+        <!-- ===================================== -->
+
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <Grid x:Name="ScheduleGrid"
+                  Margin="0,10,0,20"/>
+
+        </ScrollViewer>
+
+    </Grid>
+
+</Window>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Lukkari/Lukkari.csproj" />
+  <Project Path="LukkariUI/LukkariUI.csproj" />
+</Solution>
